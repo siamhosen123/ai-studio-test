@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYNTRIA — Stream Movies, Series, Anime & Live TV</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/cyntria-icon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #06090f;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Outfit', sans-serif; }
+    .ambient {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(60% 45% at 75% 18%, rgba(6, 182, 212, 0.13), transparent 70%),
+        radial-gradient(50% 40% at 15% 80%, rgba(37, 99, 235, 0.09), transparent 70%);
+    }
+    .panel {
+      background: rgba(13, 18, 30, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .dl-btn {
+      background: #06b6d4;
+      color: #041019;
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 34px -8px rgba(6, 182, 212, 0.55);
+    }
+    .dl-btn:hover { background: #22d3ee; transform: translateY(-1px); box-shadow: 0 16px 40px -6px rgba(34, 211, 238, 0.65); }
+    .dl-btn:active { transform: scale(0.98); }
+    .device-shell {
+      border-radius: 36px;
+      border: 5px solid #1e293b;
+      background: #080b12;
+      box-shadow: 0 36px 80px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255,255,255,0.06);
+    }
+  </style>
+</head>
+<body class="min-h-screen relative">
+  <div class="ambient"></div>
+
+  <!-- Clean Header -->
+  <header class="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2.5">
+      <svg viewBox="0 0 100 100" class="w-8 h-8" fill="none">
+        <defs>
+          <linearGradient id="cGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 10 L84 29 L84 71 L50 90 L16 71 L16 29 Z" stroke="url(#cGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M68 30 C58 20 38 20 28 32 C18 44 18 60 28 70 C38 82 58 82 68 72" stroke="url(#cGrad)" stroke-width="9" stroke-linecap="round"/>
+        <polygon points="46,37 46,63 67,50" fill="#fff"/>
+      </svg>
+      <span class="font-display text-xl font-black tracking-wide text-white">CYN<span class="text-cyan-400">TRIA</span></span>
+    </a>
+
+    <div class="flex items-center gap-4 text-xs font-semibold text-slate-300">
+      <a href="#install" class="hover:text-white transition">How to Install</a>
+    </div>
+  </header>
+
+  <!-- Maintenance / Notice Banner (Only shown when enabled in Admin) -->
+  <div id="landingBanner" class="hidden relative z-20 max-w-6xl mx-auto px-5 sm:px-8 mt-2">
+    <div id="landingBannerBox" class="panel rounded-2xl px-4 py-3 flex items-center gap-3 text-xs"></div>
+  </div>
+
+  <!-- Main Hero -->
+  <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-8 sm:pt-14 pb-20 space-y-20">
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+      <!-- Left: Clean Copy & Direct Download -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-slate-300">
+          <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="statusText">Cyntria Official App &bull; v<span id="heroVersion">1.0.0</span></span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.06]">
+          Movies, Series &amp; Live TV.<br>
+          <span class="text-cyan-400">All in One App.</span>
+        </h1>
+
+        <p id="heroTagline" class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          Watch full HD releases, anime, Bangla &amp; Hindi dubbed shows, and live channels cleanly on your Android phone, TV, or tablet — with offline downloads and zero ads.
+        </p>
+
+        <!-- Clean Action Row -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+          <button onclick="downloadPrimaryApk()" class="w-full sm:w-auto dl-btn px-7 py-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2.5 cursor-pointer">
+            <i class="fa-brands fa-android text-lg"></i>
+            <span>Download Android APK</span>
+          </button>
+          <button onclick="openIosOption()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl panel hover:border-white/25 text-slate-200 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition">
+            <i class="fa-brands fa-apple text-base"></i>
+            <span>iOS App</span>
+          </button>
+        </div>
+
+        <!-- Subtle File Meta -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-slate-400">
+          <span>Version <strong class="text-slate-200" id="cardVersion">1.0.0</strong></span>
+          <span id="cardSizeWrap" class="hidden">Size <strong class="text-slate-200" id="cardSize"></strong></span>
+          <span>Android 7.0+ &amp; TV</span>
+          <span><strong class="text-slate-200" id="cardDownloads">0</strong> Downloads</span>
+        </div>
+      </div>
+
+      <!-- Right: Real Live Phone App Preview (Uses actual /api/home posters!) -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="device-shell w-[290px] sm:w-[310px] overflow-hidden p-3 space-y-3">
+          <div class="w-20 h-3.5 mx-auto bg-slate-800/90 rounded-full"></div>
+
+          <!-- App Top Bar -->
+          <div class="flex items-center justify-between px-1.5">
+            <span class="font-display font-black text-sm text-white">CYN<span class="text-cyan-400">TRIA</span></span>
+            <div class="flex items-center gap-1.5 text-[9px] font-bold text-slate-300">
+              <span class="px-2 py-1 rounded-full bg-white/10"><i class="fa-solid fa-magnifying-glass text-cyan-400 mr-1"></i>Search</span>
+              <span class="px-2 py-1 rounded-full bg-white/10"><i class="fa-solid fa-bookmark text-purple-400 mr-1"></i>List</span>
+            </div>
+          </div>
+
+          <!-- Live Hero Backdrop Inside Phone -->
+          <div class="relative rounded-2xl overflow-hidden h-44 bg-slate-900 border border-white/10">
+            <img id="mockHeroImg" src="/assets/cyntria-poster.svg" alt="Featured" class="w-full h-full object-cover object-top">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#080b12] via-[#080b12]/35 to-transparent"></div>
+            <div class="absolute bottom-2.5 left-3 right-3 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded bg-cyan-400 text-slate-950 text-[8px] font-black uppercase">Featured</span>
+              <div id="mockHeroTitle" class="font-display text-sm font-black text-white truncate">Loading Spotlight...</div>
+              <div class="flex items-center gap-1.5 pt-0.5">
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 text-[9px] font-black"><i class="fa-solid fa-play mr-1"></i>Watch</span>
+                <span class="px-2 py-1 rounded-lg bg-white/15 text-white text-[9px] font-bold">+ Save</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live 3-Poster Rail Inside Phone -->
+          <div class="space-y-1.5">
+            <div class="text-[10px] font-bold text-slate-300 px-0.5">Trending Now</div>
+            <div id="mockPostersRow" class="grid grid-cols-3 gap-2">
+              <div class="aspect-[2/3] rounded-xl bg-slate-800/70 animate-pulse"></div>
+              <div class="aspect-[2/3] rounded-xl bg-slate-800/70 animate-pulse"></div>
+              <div class="aspect-[2/3] rounded-xl bg-slate-800/70 animate-pulse"></div>
+            </div>
+          </div>
+
+          <!-- Bottom App Dock -->
+          <div class="rounded-2xl bg-slate-900/95 border border-white/10 py-2 px-2 flex justify-around text-[9px] font-bold text-slate-400">
+            <span class="text-cyan-400"><i class="fa-solid fa-house block text-center mb-0.5"></i>Home</span>
+            <span><i class="fa-solid fa-film block text-center mb-0.5"></i>Movies</span>
+            <span><i class="fa-solid fa-fire block text-center mb-0.5"></i>Anime</span>
+            <span><i class="fa-solid fa-tower-broadcast block text-center mb-0.5"></i>Live TV</span>
+            <span><i class="fa-solid fa-user block text-center mb-0.5"></i>Profile</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Feature Highlights -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="panel p-6 rounded-2xl space-y-2">
+        <i class="fa-solid fa-film text-cyan-400 text-lg"></i>
+        <h3 class="font-display font-bold text-white text-base">Full HD &amp; Multi-Audio</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">Switch smoothly between Hindi, Bangla, English, and Original audio with built-in subtitle support.</p>
+      </div>
+      <div class="panel p-6 rounded-2xl space-y-2">
+        <i class="fa-solid fa-download text-cyan-400 text-lg"></i>
+        <h3 class="font-display font-bold text-white text-base">Save for Offline Viewing</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">Download movies or full episodes straight to your phone in 480p, 720p, or 1080p quality.</p>
+      </div>
+      <div class="panel p-6 rounded-2xl space-y-2">
+        <i class="fa-solid fa-tower-broadcast text-cyan-400 text-lg"></i>
+        <h3 class="font-display font-bold text-white text-base">Live TV &amp; Custom Themes</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">Browse news, sports, and entertainment channels alongside 7 clean dark and light themes.</p>
+      </div>
+    </section>
+
+    <!-- Release Notes & Simple Install -->
+    <section id="install" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="panel rounded-2xl p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-base font-bold text-white">What's New</h3>
+          <span id="releaseBadge" class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white/5 text-cyan-300">v1.0.0</span>
+        </div>
+        <pre id="releaseChangelog" class="text-xs text-slate-400 whitespace-pre-wrap font-sans leading-relaxed">Loading...</pre>
+      </div>
+
+      <div class="panel rounded-2xl p-6 space-y-3">
+        <h3 class="font-display text-base font-bold text-white">Quick Install Guide</h3>
+        <ol class="text-xs text-slate-400 space-y-2 list-decimal list-inside leading-relaxed">
+          <li>Tap <strong class="text-slate-200">Download Android APK</strong> above to save the installer.</li>
+          <li>Open the downloaded <code>.apk</code> file from notifications or Downloads.</li>
+          <li>Allow <strong class="text-slate-200">Install unknown apps</strong> when Android asks, then tap <strong class="text-slate-200">Install</strong>.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/10 py-6 text-center text-xs text-slate-500">
+    Cyntria App <span id="tgSep" class="hidden">&bull;</span> <a id="telegramFooterLink" href="#" target="_blank" class="hidden hover:text-cyan-400">Telegram Community</a>
+  </footer>
+
+  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-cyan-400 text-slate-950 font-black text-xs shadow-2xl"></div>
+
+  <script>
+    let liveCfg = {};
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    fetch('/api/config').then(r => r.json()).then(cfg => {
+      liveCfg = cfg || {};
+      const up = cfg.appUpdate || {};
+      const lnd = cfg.landing || {};
+      const m = cfg.maintenance || {};
+      const ann = cfg.announcement || {};
+
+      const ver = up.latestVersion || '1.0.0';
+      document.getElementById('heroVersion').textContent = ver;
+      document.getElementById('cardVersion').textContent = ver;
+      document.getElementById('releaseBadge').textContent = 'v' + ver;
+      if (up.fileSize) {
+        document.getElementById('cardSize').textContent = up.fileSize;
+        document.getElementById('cardSizeWrap').classList.remove('hidden');
+      }
+      document.getElementById('cardDownloads').textContent = (lnd.downloadsCount || 0).toLocaleString();
+      if (lnd.tagline) document.getElementById('heroTagline').textContent = lnd.tagline;
+      document.getElementById('releaseChangelog').textContent = up.changelog || '• Full HD streaming\n• Multi-audio & subtitle support';
+
+      if (lnd.telegramUrl) {
+        document.getElementById('tgSep').classList.remove('hidden');
+        const tg = document.getElementById('telegramFooterLink');
+        tg.href = lnd.telegramUrl;
+        tg.classList.remove('hidden');
+      }
+
+      function setBannerText(box, iconClass, titleText, bodyText) {
+        box.textContent = '';
+        const ic = document.createElement('i');
+        ic.className = iconClass;
+        const wrap = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.textContent = titleText + ': ';
+        wrap.appendChild(strong);
+        wrap.appendChild(document.createTextNode(bodyText));
+        box.appendChild(ic);
+        box.appendChild(wrap);
+      }
+
+      if (m.enabled) {
+        document.getElementById('statusDot').className = 'w-2 h-2 rounded-full bg-amber-400';
+        document.getElementById('statusText').textContent = 'Maintenance in Progress';
+        const b = document.getElementById('landingBanner');
+        const box = document.getElementById('landingBannerBox');
+        box.className = 'panel rounded-2xl px-4 py-3 flex items-center gap-3 text-xs border-amber-500/40 bg-amber-950/30 text-amber-200';
+        setBannerText(box, 'fa-solid fa-circle-exclamation text-amber-400', m.title || 'Maintenance', m.message || 'Back shortly.');
+        b.classList.remove('hidden');
+      } else if (ann.enabled && ann.message) {
+        const b = document.getElementById('landingBanner');
+        const box = document.getElementById('landingBannerBox');
+        setBannerText(box, 'fa-solid fa-bullhorn text-cyan-400', ann.title || 'Update', ann.message);
+        b.classList.remove('hidden');
+      }
+    }).catch(() => {});
+
+    // Populate real live posters inside the phone mockup
+    fetch('/api/home').then(r => r.json()).then(data => {
+      const hero = (data.heroSlides && data.heroSlides[0]) || (data.sections?.[0]?.items?.[0]);
+      if (hero) {
+        const imgEl = document.getElementById('mockHeroImg');
+        imgEl.src = hero.backdropUrl || hero.posterUrl || '/assets/cyntria-poster.svg';
+        imgEl.onerror = () => { imgEl.src = '/assets/cyntria-poster.svg'; };
+        document.getElementById('mockHeroTitle').textContent = hero.title || 'Featured';
+      }
+      const railItems = (data.sections?.[0]?.items || data.heroSlides || []).slice(0, 3);
+      if (railItems.length) {
+        document.getElementById('mockPostersRow').innerHTML = railItems.map(it => `
+          <div class="space-y-1">
+            <div class="aspect-[2/3] rounded-xl overflow-hidden bg-slate-900 border border-white/10">
+              <img src="${it.posterUrl || '/assets/cyntria-poster.svg'}" alt="" class="w-full h-full object-cover" onerror="this.src='/assets/cyntria-poster.svg'">
+            </div>
+            <div class="text-[9px] font-semibold text-slate-200 truncate px-0.5">${(it.title || '').replace(/</g, '&lt;')}</div>
+          </div>
+        `).join('');
+      }
+    }).catch(() => {});
+
+    function downloadPrimaryApk() {
+      const url = liveCfg?.appUpdate?.apkUrl;
+      if (!url) {
+        showToast('APK not uploaded yet — upload it in /admin first.');
+        return;
+      }
+      window.location.href = url;
+    }
+
+    function openIosOption() {
+      const url = liveCfg?.appUpdate?.iosUrl;
+      if (url) {
+        window.open(url, '_blank');
+      } else {
+        showToast('iOS build coming soon — Android APK is ready above.');
+      }
+    }
+  </script>
+</body>
+</html>

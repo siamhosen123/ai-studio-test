@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D111D"/>
+      <stop offset="100%" stop-color="#151B2E"/>
+    </linearGradient>
+    <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#bg)"/>
+  <g transform="translate(150,235)">
+    <path d="M50 10 L84 29 L84 71 L50 90 L16 71 L16 29 Z" stroke="url(#cg)" stroke-width="4" stroke-linejoin="round" opacity="0.7"/>
+    <path d="M68 30 C58 20 38 20 28 32 C18 44 18 60 28 70 C38 82 58 82 68 72" stroke="url(#cg)" stroke-width="8.5" stroke-linecap="round"/>
+    <polygon points="46,37 46,63 67,50" fill="#ffffff"/>
+  </g>
+  <text x="200" y="365" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-weight="800" font-size="22" letter-spacing="4">CYNTRIA</text>
+</svg>

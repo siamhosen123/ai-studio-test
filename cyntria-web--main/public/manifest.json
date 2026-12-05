@@ -1,0 +1,16 @@
+{
+  "name": "Cyntria",
+  "short_name": "Cyntria",
+  "description": "Cyntria World Stream — Movies, Series, Anime & Live TV",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06080F",
+  "theme_color": "#06B6D4",
+  "icons": [
+    {
+      "src": "/assets/cyntria-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

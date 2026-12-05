@@ -1,0 +1,66 @@
+{
+  "_help": "Cyntria Console: remote configuration for Cyntria World Stream.",
+  "premium": {
+    "enabled": false,
+    "id": "premium-1",
+    "title": "Cyntria VIP",
+    "message": "Ad-free 4K streaming, instant downloads and multi-audio dubs.",
+    "perks": [
+      "No ads",
+      "Ultra-fast 4K & 1080p",
+      "Multi-Audio & AI Subtitles",
+      "Early access"
+    ],
+    "price": "",
+    "buttonText": "Explore VIP",
+    "buttonUrl": "",
+    "showEveryHours": 24
+  },
+  "announcement": {
+    "enabled": false,
+    "id": "notice-1",
+    "title": "Welcome to Cyntria",
+    "message": "New movies, series, anime and live TV added daily.",
+    "buttonText": "OK",
+    "buttonUrl": ""
+  },
+  "maintenance": {
+    "enabled": false,
+    "title": "Under Maintenance",
+    "message": "Cyntria is currently undergoing a quick upgrade. Please check back shortly."
+  },
+  "appUpdate": {
+    "latestVersion": "1.0.0",
+    "latestVersionCode": 1,
+    "forceUpdate": false,
+    "title": "New Version Available!",
+    "changelog": "• Instant Full HD streaming across Android & TV\n• Brighter homepage posters & curated spotlight\n• Improved anime, multi-audio dubs & live TV",
+    "apkUrl": "",
+    "iosUrl": "",
+    "fileSize": "",
+    "updatedAt": "2026-12-04T04:52:26.716Z"
+  },
+  "landing": {
+    "appName": "Cyntria",
+    "tagline": "Stream Movies, Anime, Series & Live TV Free in Full 1080p HD",
+    "telegramUrl": "",
+    "downloadsCount": 1
+  },
+  "adminPassword": "admin123",
+  "community": {
+    "enabled": false,
+    "id": "community-1",
+    "title": "Join the Cyntria Community",
+    "message": "Get new movies, updates and requests first.",
+    "buttonText": "Join Telegram",
+    "buttonUrl": "",
+    "secondaryText": "Visit Website",
+    "secondaryUrl": "",
+    "showEveryHours": 24
+  },
+  "audioDubs": {
+    "enabled": true,
+    "title": "Audio & Dubs"
+  },
+  "minVersionCode": 0
+}
